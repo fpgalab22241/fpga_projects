@@ -12,12 +12,12 @@ end counter3bit;
 architecture Behavioral of counter3bit is
     signal cnt : unsigned(2 downto 0) := (others => '0');
 begin
-    process(clk, rst)
-    begin
-        if rst = '1' then                              
-            cnt <= (others => '0');
-        elsif rising_edge(clk) then
-            if inc = '1' then
+    process(clk)
+	 begin
+	 if rising_edge(clk) then
+	  if rst = '1' then
+	  cnt<=(others =>'0');
+           elsif inc = '1' then
                 cnt <= cnt + 1;                        
             end if;
         end if;

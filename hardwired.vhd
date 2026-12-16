@@ -17,6 +17,7 @@ end hardwired;
 
 architecture arc of hardwired is
 
+    signal m     : std_logic_vector(26 downto 0);
     signal instr : std_logic_vector(15 downto 0);
     signal tdec  : std_logic_vector(7 downto 0);
     signal count : std_logic_vector(2 downto 0);
@@ -107,38 +108,42 @@ begin
 
     -- Παραγωγή σημάτων ελέγχου mOPs (Πίνακας 2)
     -- Αντιστοίχιση: mOPs(0)=ARLOAD ... mOPs(26)=MINUS
-    mOPs(0)  <= FETCH1 or FETCH3 or LDAC3 or STAC3;                           -- ARLOAD
-    mOPs(1)  <= LDAC1 or STAC1 or JUMP1 or JMPZY1 or JPNZY1;                 -- ARINC
-    mOPs(2)  <= JUMP3 or JMPZY3 or JPNZY3;                                   -- PCLOAD
-    mOPs(3)  <= FETCH2 or LDAC1 or LDAC2 or STAC1 or STAC2 or
+    m(0)  <= FETCH1 or FETCH3 or LDAC3 or STAC3;                           -- ARLOAD
+    m(1)  <= LDAC1 or STAC1 or JUMP1 or JMPZY1 or JPNZY1;                 -- ARINC
+    m(2)  <= JUMP3 or JMPZY3 or JPNZY3;                                   -- PCLOAD
+    m(3)  <= FETCH2 or LDAC1 or LDAC2 or STAC1 or STAC2 or
                 JMPZN1 or JMPZN2 or JPNZN1 or JPNZN2;                        -- PCINC
-    mOPs(4)  <= FETCH2 or LDAC1 or LDAC2 or LDAC4 or STAC1 or STAC2 or STAC4 or
+    m(4)  <= FETCH2 or LDAC1 or LDAC2 or LDAC4 or STAC1 or STAC2 or STAC4 or
                 JUMP1 or JUMP2 or JMPZY1 or JMPZY2 or JPNZY1 or JPNZY2;      -- DRLOAD
-    mOPs(5)  <= LDAC2 or STAC2 or JUMP2 or JMPZY2 or JPNZY2;                 -- TRLOAD
-    mOPs(6)  <= FETCH3;                                                      -- IRLOAD
-    mOPs(7)  <= MVAC1;                                                       -- RLOAD
-    mOPs(8)  <= LDAC5 or MOVR1 or ADD1 or SUB1 or INAC1 or CLAC1 or
+    m(5)  <= LDAC2 or STAC2 or JUMP2 or JMPZY2 or JPNZY2;                 -- TRLOAD
+    m(6)  <= FETCH3;                                                      -- IRLOAD
+    m(7)  <= MVAC1;                                                       -- RLOAD
+    m(8)  <= LDAC5 or MOVR1 or ADD1 or SUB1 or INAC1 or CLAC1 or
                 AND1 or OR1 or XOR1 or NOT1;                                 -- ACLOAD
-    mOPs(9)  <= LDAC5 or MOVR1 or ADD1 or SUB1 or INAC1 or CLAC1 or
+    m(9)  <= LDAC5 or MOVR1 or ADD1 or SUB1 or INAC1 or CLAC1 or
                 AND1 or OR1 or XOR1 or NOT1;                                 -- ZLOAD
-    mOPs(10) <= FETCH2 or LDAC1 or LDAC2 or LDAC4 or STAC1 or STAC2 or
+    m(10) <= FETCH2 or LDAC1 or LDAC2 or LDAC4 or STAC1 or STAC2 or
                 JUMP1 or JUMP2 or JMPZY1 or JMPZY2 or JPNZY1 or JPNZY2;      -- READ
-    mOPs(11) <= STAC5;                                                       -- WRITE
-    mOPs(12) <= FETCH2 or LDAC1 or LDAC2 or LDAC4 or STAC1 or STAC2 or
+    m(11) <= STAC5;                                                       -- WRITE
+    m(12) <= FETCH2 or LDAC1 or LDAC2 or LDAC4 or STAC1 or STAC2 or
                 JUMP1 or JUMP2 or JMPZY1 or JMPZY2 or JPNZY1 or JPNZY2;      -- MEMBUS
-    mOPs(13) <= STAC5;                                                       -- BUSMEM
-    mOPs(14) <= FETCH1 or FETCH3;                                            -- PCBUS
-    mOPs(15) <= LDAC2 or LDAC3 or LDAC5 or STAC2 or STAC3 or STAC5 or
+    m(13) <= STAC5;                                                       -- BUSMEM
+    m(14) <= FETCH1 or FETCH3;                                            -- PCBUS
+    m(15) <= LDAC2 or LDAC3 or LDAC5 or STAC2 or STAC3 or STAC5 or
                 JUMP2 or JUMP3 or JMPZY2 or JMPZY3 or JPNZY2 or JPNZY3;      -- DRBUS
-    mOPs(16) <= LDAC3 or STAC3 or JUMP3 or JMPZY3 or JPNZY3;                 -- TRBUS
-    mOPs(17) <= MOVR1 or ADD1 or SUB1 or AND1 or OR1 or XOR1;                -- RBUS
-    mOPs(18) <= STAC4 or MVAC1;                                              -- ACBUS
-    mOPs(19) <= AND1;                                                        -- ANDOP
-    mOPs(20) <= OR1;                                                         -- OROP
-    mOPs(21) <= XOR1;                                                        -- XOROP
-    mOPs(22) <= NOT1;                                                        -- NOTOP
-    mOPs(23) <= INAC1;                                                       -- ACINC
-    mOPs(24) <= CLAC1;                                                       -- ACZERO
-    mOPs(25) <= ADD1;                                                        -- PLUS
-    mOPs(26) <= SUB1;                                                        -- MINUS
+    m(16) <= LDAC3 or STAC3 or JUMP3 or JMPZY3 or JPNZY3;                 -- TRBUS
+    m(17) <= MOVR1 or ADD1 or SUB1 or AND1 or OR1 or XOR1;                -- RBUS
+    m(18) <= STAC4 or MVAC1;                                              -- ACBUS
+    m(19) <= AND1;                                                        -- ANDOP
+    m(20) <= OR1;                                                         -- OROP
+    m(21) <= XOR1;                                                        -- XOROP
+    m(22) <= NOT1;                                                        -- NOTOP
+    m(23) <= INAC1;                                                       -- ACINC
+    m(24) <= CLAC1;                                                       -- ACZERO
+    m(25) <= ADD1;                                                        -- PLUS
+    m(26) <= SUB1;  	 -- MINUS
+	 
+rev: for i in 0 to 26 generate
+mOPs(26 - i) <=m(i);
+end generate;
 end arc;
